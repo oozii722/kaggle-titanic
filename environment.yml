@@ -1,0 +1,19 @@
+name: titanic
+channels:
+  - defaults
+dependencies:
+  - python=3.11
+  - "numpy<2"
+  - matplotlib
+  - scikit-learn
+  - pandas
+  - jupyterlab
+  - seaborn
+  - pip
+  - pip:
+      - catboost
+      - lightgbm
+      - xgboost
+      - torch
+      - torchvision
+
