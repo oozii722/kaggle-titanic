@@ -72,14 +72,14 @@ CV для DNN рассчитан в ноутбуке [«Эксперименты
 
 ## Локальный запуск
 
-В корне репозитория создайте окружение Conda с Python 3.11.
+В корне репозитория создайте окружение Conda с Python 3.11 и активируйте его. Если окружение `titanic` уже создано, достаточно второй команды.
 
 ```bash
 conda env create -f environment.yml
 conda activate titanic
 ```
 
-Скачайте `train.csv` и `test.csv` и положите их в каталог `data/`. [Данные Kaggle](https://www.kaggle.com/competitions/titanic/data)
+Создайте каталог `data/` в корне проекта. Скачайте `train.csv` и `test.csv` и положите их в этот каталог. [Данные Kaggle](https://www.kaggle.com/competitions/titanic/data)
 
 ```bash
 python main.py
@@ -122,9 +122,13 @@ python main.py
 - [Эксперименты ML](notebooks/experiments/titanic_ml.ipynb)
 - [Эксперименты DL](notebooks/experiments/titanic_dl.ipynb)
 
-При запуске JupyterLab из PowerShell перейдите в корень проекта и выполните команды ниже. `PYTHONPATH` добавляет корень проекта в пути поиска Python, чтобы из вложенных папок ноутбуки могли писать `from config import Config` и `import ML` без явных путей. Настройка действует в текущем сеансе PowerShell и в запущенном из него JupyterLab.
+Описание ноутбуков и выводы собраны в [журнале экспериментов](EXPERIMENTS.md).
+
+Для запуска JupyterLab в PowerShell активируйте окружение `titanic`, перейдите в корень проекта и выполните команды ниже. `PYTHONPATH` добавляет корень проекта в пути поиска Python, чтобы из вложенных папок ноутбуки могли писать `from config import Config` и `import ML` без явных путей. Настройка действует в текущем сеансе PowerShell и в запущенном из него JupyterLab.
 
 ```powershell
 $env:PYTHONPATH = (Get-Location).Path
-jupyter lab
+python -m jupyterlab
 ```
+
+Откройте нужный ноутбук и выполните ячейки сверху вниз. В ML-ноутбуке сравнение ансамблей может занять несколько минут. Вызов интерактивного подбора гиперпараметров закомментирован, его можно запускать отдельно.
