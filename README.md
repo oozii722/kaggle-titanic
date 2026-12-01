@@ -1,77 +1,119 @@
-# Titanic
+# Титаник
 
-Survival prediction for Kaggle’s Titanic competition using classical classifiers and a PyTorch multilayer perceptron (MLP). [Kaggle competition](https://www.kaggle.com/competitions/titanic)
+Предсказание выживаемости пассажиров «Титаника» с помощью классических моделей машинного обучения и полносвязной нейросети на PyTorch. [Соревнование Kaggle](https://www.kaggle.com/competitions/titanic)
 
-**Best recorded local CV accuracy: 82.04%** with the PyTorch MLP and grouped cabin-deck features (`exp6`).
+**Лучший результат на публичном лидерборде — 0.78947** у DNN с признаками эксперимента 1. **Лучший локальный CV — 0.83165** у CatBoost с признаками эксперимента 2.
 
-## Results
+## Результаты
 
-Both models use the same five stratified folds. Preprocessing is fitted on each fold’s training rows. The table records mean accuracy and its standard deviation across folds from the saved runs. Accuracy can vary with the installed library versions and runtime settings.
+CV — средняя доля правильных ответов на локальной кросс-валидации. LB — доля правильных ответов на публичном лидерборде Kaggle для отправленного файла с прогнозами.
 
 <details>
-<summary>Accuracy by feature experiment</summary>
+<summary>Таблица результатов</summary>
 
-| Experiment | Features added to the baseline | Logistic regression | PyTorch MLP |
+| Модель | Эксперимент | CV | LB |
 |---|---|---:|---:|
-| `baseline` | — | 78.90% ± 1.95 pp | 81.37% ± 1.83 pp |
-| `exp1` | Fare per family member and ticket frequency | 78.90% ± 2.20 pp | 80.36% ± 1.10 pp |
-| `exp2` | Number of relatives aboard | 78.90% ± 1.95 pp | 81.71% ± 1.45 pp |
-| `exp3` | Traveling alone | 79.46% ± 1.80 pp | 81.93% ± 2.02 pp |
-| `exp4` | Number of relatives aboard and traveling alone | 79.46% ± 1.80 pp | 81.71% ± 2.24 pp |
-| `exp5` | Age bands | **80.81% ± 2.21 pp** | 80.70% ± 1.36 pp |
-| `exp6` | Grouped cabin decks | 79.24% ± 1.64 pp | **82.04% ± 1.24 pp** |
-| `all` | All engineered features | 80.25% ± 1.77 pp | 80.13% ± 1.26 pp |
+| LogisticRegression | Базовый | 0.78902 | 0.75598 |
+| CatBoost | 2 | **0.83165** | 0.77511 |
+| XGBoost | 2 | 0.82941 | 0.77272 |
+| LightGBM | 1 | 0.81931 | 0.77511 |
+| KNN | 6 | 0.81598 | 0.75119 |
+| DecisionTree | Все признаки | 0.82043 | 0.77990 |
+| RandomForest | 2 | 0.82267 | 0.77751 |
+| LogisticRegression (ElasticNet) | 5 | 0.80809 | 0.76315 |
+| DNN | Базовый | 0.82491 | 0.77033 |
+| DNN | 1 | 0.80807 | **0.78947** |
+| DNN | 2 | 0.81819 | 0.77272 |
+| DNN | 3 | 0.81255 | 0.77272 |
+| DNN | 5 | 0.80695 | 0.76076 |
+| DNN | 6 | 0.82153 | 0.76555 |
+| DNN | Все признаки | 0.80921 | 0.76555 |
+| StackRidge (`logreg`, `forest`, `cat`, `knn`) | 2 | 0.83053 | 0.77751 |
 
 </details>
 
-The baseline uses passenger class, sex, siblings and spouses aboard, parents and children aboard, fare, and age.
+CV для DNN рассчитан в [ноутбуке экспериментов с PyTorch](notebooks/experiments/titanic_dl.ipynb). В ноутбуке фиксируется начальное состояние генераторов случайных чисел один раз перед циклом по фолдам. При запуске `main.py` функция `DL.train()` заново устанавливает тот же сид перед обучением на каждом фолде. Поэтому CV при повторном запуске может отличаться. В столбце LB приведены оценки уже отправленных прогнозов.
 
-## Run locally
+## Эксперименты с признаками
 
-From the repository root, create the Python 3.11 environment with Conda.
+### Базовый набор (`baseline`)
+
+Класс билета (`Pclass`), пол (`Sex`), число братьев, сестёр и супругов на борту (`SibSp`), число родителей и детей на борту (`Parch`), стоимость билета (`Fare`) и возраст (`Age`). Все остальные наборы дополняют эти признаки.
+
+### Эксперимент 1 (`exp1`)
+
+Стоимость билета в расчёте на одного члена семьи (`SoloFare`) и частота номера билета (`QpT`). Стоимость делится на `SibSp + Parch + 1`. Частота считается по обучающей выборке, а новым номерам билетов присваивается ноль.
+
+### Эксперимент 2 (`exp2`)
+
+Общее число родственников на борту (`NoR`) как сумма `SibSp` и `Parch`.
+
+### Эксперимент 3 (`exp3`)
+
+Бинарный признак поездки без родственников (`IsAlone`). Он равен единице, если `SibSp + Parch` равно нулю.
+
+### Эксперимент 4 (`exp4`)
+
+Одновременно используются число родственников на борту (`NoR`) и признак поездки без родственников (`IsAlone`).
+
+### Эксперимент 5 (`exp5`)
+
+Бинарные признаки десятилетних возрастных групп от 0 до 80 лет. Для пассажиров с неизвестным возрастом все индикаторы равны нулю.
+
+### Эксперимент 6 (`exp6`)
+
+Палуба определяется по первой букве номера каюты. Палубы объединяются в группы `ABC`, `D`, `E` и `FGT`, неизвестная палуба получает отдельный индикатор `U`.
+
+### Все признаки (`all`)
+
+Базовый набор, стоимость на члена семьи, частота билета, число родственников, признак поездки без родственников, возрастные группы и группы палуб.
+
+## Локальный запуск
+
+В корне репозитория создайте окружение Conda с Python 3.11.
 
 ```bash
 conda env create -f environment.yml
 conda activate titanic
 ```
 
-Download `train.csv` and `test.csv` and place them in `data/`. [Kaggle data](https://www.kaggle.com/competitions/titanic/data)
+Скачайте `train.csv` и `test.csv` и положите их в каталог `data/`. [Данные Kaggle](https://www.kaggle.com/competitions/titanic/data)
 
 ```bash
 python main.py
 ```
 
-The script evaluates the configured model across all selected feature experiments, refits it on all labeled passengers using the highest-scoring feature set, and predicts survival for the Kaggle test set.
+Скрипт сравнивает выбранные наборы признаков на пяти стратифицированных фолдах. Для каждого фолда предобработка обучается заново на его обучающей части. Затем скрипт обучает модель с лучшим по CV набором признаков на всех размеченных данных и сохраняет прогнозы для Kaggle.
 
 <details>
-<summary>Configuration options</summary>
+<summary>Настройки запуска</summary>
 
-Edit [config.py](config.py) to select a model or change the experiment settings.
+Параметры находятся в [config.py](config.py).
 
-| Setting | Options |
+| Параметр | Назначение |
 |---|---|
-| `MODE` | `DL` (default) for the MLP or `ML` for classical models |
-| `MODEL_NAME` | `logreg` (default in ML mode), `knn`, `tree`, `forest`, `cat`, `light`, or `xg` |
-| `USE_ENSEMBLE` | Set to `True` in ML mode to combine the models in `ENSEMBLE_MODELS` |
-| `ENSEMBLE_TYPE` | `hard`, `soft`, `stack_logreg`, or `stack_ridge` |
-| `EXPERIMENTS` | Feature sets to evaluate, from `baseline` through `exp1`–`exp6` and `all` |
-| `CV_SPLITS`, `RANDOM_STATE` | Fold count and seed. Defaults are `5` and `888`. |
-| `N_EPOCHS`, `LR` | MLP training epochs and learning rate. Defaults are `45` and `0.003`. |
+| `MODE` | `DL` для нейросети (по умолчанию) или `ML` для классических моделей |
+| `MODEL_NAME` | `logreg` (по умолчанию в режиме `ML`), `knn`, `tree`, `forest`, `cat`, `light` или `xg` |
+| `USE_ENSEMBLE` | Включает ансамбль из моделей, заданных в `ENSEMBLE_MODELS`, в режиме `ML` |
+| `ENSEMBLE_TYPE` | `hard`, `soft`, `stack_logreg` или `stack_ridge` |
+| `EXPERIMENTS` | Наборы признаков для сравнения |
+| `CV_SPLITS`, `RANDOM_STATE` | Число фолдов и сид. По умолчанию `5` и `888`. |
+| `N_EPOCHS`, `LR` | Число эпох и скорость обучения нейросети. По умолчанию `45` и `0.003`. |
 
 </details>
 
-## Outputs
+## Выходные файлы
 
-- `results/cv_results_ml.csv` or `results/cv_results_dl.csv` records the model, feature experiment, mean accuracy, standard deviation, and each fold’s accuracy.
-- `submission/submission_ml.csv` or `submission/submission_dl.csv` contains the `PassengerId` and `Survived` columns for Kaggle.
+- `results/cv_results_ml.csv` или `results/cv_results_dl.csv` содержит настройки эксперимента, среднюю точность, стандартное отклонение и точность по каждому фолду.
+- `submission/submission_ml.csv` или `submission/submission_dl.csv` содержит `PassengerId` и прогноз `Survived` для отправки на Kaggle.
 
-## Notebooks
+## Ноутбуки
 
-- [Exploratory data analysis](notebooks/eda/titanic.ipynb)
-- [Classical ML experiments](notebooks/experiments/titanic_ml.ipynb)
-- [PyTorch experiments](notebooks/experiments/titanic_dl.ipynb)
+- [Разведочный анализ данных](notebooks/eda/titanic.ipynb)
+- [Эксперименты с классическими моделями](notebooks/experiments/titanic_ml.ipynb)
+- [Эксперименты с PyTorch](notebooks/experiments/titanic_dl.ipynb)
 
-The notebooks import modules from the project root. For JupyterLab, launch it from that directory with the root on `PYTHONPATH`.
+Ноутбуки импортируют модули из корня проекта. Для работы в JupyterLab запустите его из корня проекта, добавив этот каталог в `PYTHONPATH`.
 
 ```powershell
 $env:PYTHONPATH = (Get-Location).Path
