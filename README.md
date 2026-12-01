@@ -118,9 +118,9 @@ python main.py
 
 ## Ноутбуки
 
-- [EDA](notebooks/eda/titanic.ipynb)
-- [Эксперименты ML](notebooks/experiments/titanic_ml.ipynb)
-- [Эксперименты DL](notebooks/experiments/titanic_dl.ipynb)
+- [EDA](notebooks/eda/titanic.ipynb) — …
+- [Эксперименты ML](notebooks/experiments/titanic_ml.ipynb) — …
+- [Эксперименты DL](notebooks/experiments/titanic_dl.ipynb) — …
 
 При запуске JupyterLab из PowerShell перейдите в корень проекта и выполните команды ниже. `PYTHONPATH` добавляет корень проекта в пути поиска Python, чтобы из вложенных папок ноутбуки могли писать `from config import Config` и `import ML` без явных путей. Настройка действует в текущем сеансе PowerShell и в запущенном из него JupyterLab.
 
