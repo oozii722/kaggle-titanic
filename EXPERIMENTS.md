@@ -1,4 +1,8 @@
-# Журнал экспериментов Titanic
+- [EDA](notebooks/eda/titanic.ipynb) — …
+- [Эксперименты ML](notebooks/experiments/titanic_ml.ipynb) — …
+- [Эксперименты DL](notebooks/experiments/titanic_dl.ipynb) — …
+
+# Experiments
 
 ## Заметки
 
