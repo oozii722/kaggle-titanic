@@ -16,7 +16,7 @@ Both models use the same five stratified folds. Preprocessing is fitted on each 
 | `baseline` | — | 78.90% ± 1.95 pp | 81.37% ± 1.83 pp |
 | `exp1` | Fare per family member and ticket frequency | 78.90% ± 2.20 pp | 80.36% ± 1.10 pp |
 | `exp2` | Number of relatives aboard | 78.90% ± 1.95 pp | 81.71% ± 1.45 pp |
-| `exp3` | Traveling alone | 79.46% ± 1.80 pp | 81.93% ± 1.52 pp |
+| `exp3` | Traveling alone | 79.46% ± 1.80 pp | 81.93% ± 2.02 pp |
 | `exp4` | Number of relatives aboard and traveling alone | 79.46% ± 1.80 pp | 81.71% ± 2.24 pp |
 | `exp5` | Age bands | **80.81% ± 2.21 pp** | 80.70% ± 1.36 pp |
 | `exp6` | Grouped cabin decks | 79.24% ± 1.64 pp | **82.04% ± 1.24 pp** |
