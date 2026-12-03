@@ -11,23 +11,23 @@ CV — средняя доля правильных ответов на лока
 <details>
 <summary>Таблица результатов</summary>
 
-| Модель | Эксперимент | CV | LB |
+| Model | Exp | CV | LB |
 |---|---|---:|---:|
-| LogisticRegression | Базовый | 0.78902 | 0.75598 |
+| LogisticRegression | Baseline | 0.78902 | 0.75598 |
 | CatBoost | 2 | **0.83165** | 0.77511 |
 | XGBoost | 2 | 0.82941 | 0.77272 |
 | LightGBM | 1 | 0.81931 | 0.77511 |
 | KNN | 6 | 0.81598 | 0.75119 |
-| DecisionTree | Все признаки | 0.82043 | 0.77990 |
+| DecisionTree | All | 0.82043 | 0.77990 |
 | RandomForest | 2 | 0.82267 | 0.77751 |
 | LogisticRegression (ElasticNet) | 5 | 0.80809 | 0.76315 |
-| DNN | Базовый | 0.82491 | 0.77033 |
+| DNN | Baseline | 0.82491 | 0.77033 |
 | DNN | 1 | 0.80807 | **0.78947** |
 | DNN | 2 | 0.81819 | 0.77272 |
 | DNN | 3 | 0.81255 | 0.77272 |
 | DNN | 5 | 0.80695 | 0.76076 |
 | DNN | 6 | 0.82153 | 0.76555 |
-| DNN | Все признаки | 0.80921 | 0.76555 |
+| DNN | All | 0.80921 | 0.76555 |
 | StackRidge (`logreg`, `forest`, `cat`, `knn`) | 2 | 0.83053 | 0.77751 |
 
 </details>
@@ -129,5 +129,3 @@ conda run --no-capture-output -n titanic python main.py
 $env:PYTHONPATH = (Get-Location).Path
 conda run --no-capture-output -n titanic python -m jupyterlab
 ```
-
-Откройте нужный ноутбук и выполните ячейки сверху вниз. В ML-ноутбуке сравнение ансамблей может занять несколько минут. Вызов интерактивного подбора гиперпараметров закомментирован, его можно запускать отдельно.
